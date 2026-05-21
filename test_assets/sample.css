@@ -1,0 +1,16 @@
+/* Estilos inyectados para prueba de conversión */
+body {
+  background-color: #fafafa;
+  border: 4px solid #1a73e8;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+h1 {
+  color: #d93025; /* Cambiamos el azul original por rojo para verificar la inyección */
+}
+
+li {
+  font-weight: bold;
+  color: #1e8e3e; /* Verde para los ítems de la lista */
+}

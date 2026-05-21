@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  pdf-converter:
+    build: .
+    container_name: expensive-html-to-pdf
+    ports:
+      - "8007:8007"
+    environment:
+      - PORT=8007
+      - NODE_ENV=production
+    volumes:
+      # Montamos la carpeta /Users de la Mac en el contenedor
+      # Esto permite que la API dentro del contenedor lea cualquier HTML y escriba PDFs
+      # en tu disco usando exactamente las mismas rutas absolutas que en la Mac.
+      - /Users:/Users
+      
+      # Montamos la carpeta del proyecto para tener sincronización de archivos (como pdf_outputs)
+      - .:/app
+      
+      # Volumen anónimo para evitar que los node_modules del host Mac pisen
+      # los node_modules optimizados para Linux compilados dentro de la imagen
+      - /app/node_modules
+    restart: unless-stopped

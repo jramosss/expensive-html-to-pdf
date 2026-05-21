@@ -1,0 +1,5 @@
+node_modules
+pdf_outputs/
+test_assets/*.pdf
+.DS_Store
+.env

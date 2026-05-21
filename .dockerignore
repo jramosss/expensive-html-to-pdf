@@ -1,0 +1,12 @@
+node_modules
+pdf_outputs
+test_assets/*.pdf
+.git
+.gitignore
+.gemini
+README.md
+Dockerfile
+docker-compose.yml
+task.md
+implementation_plan.md
+walkthrough.md
